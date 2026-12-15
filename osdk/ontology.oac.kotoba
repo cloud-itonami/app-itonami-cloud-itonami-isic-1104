@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1104
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.softdrinkbottlingops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1104")
+  (:iri-base "https://itonami.cloud/ns/soft-drink-bottling-ops#")
+
+  (class :soft-drink-bottling-ops/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:soft-drink-bottling-ops/DomainGovernedArtifact])
+    (:primary-key :soft-drink-bottling-ops/batchId)
+    (:required [:soft-drink-bottling-ops/batchId :soft-drink-bottling-ops/productCode :soft-drink-bottling-ops/plannedVolumeLiters :soft-drink-bottling-ops/actualVolumeLiters :soft-drink-bottling-ops/batchStatus :soft-drink-bottling-ops/startedAt :soft-drink-bottling-ops/completedAt])
+    (:invariant "batchStatus must follow the ordered sequence: planned, in-progress, inspection, released or rejected; no state may be skipped or revisited.")
+    (:meaning "Enforces that a ProductionBatch transitions through its defined lifecycle states (planned → in-progress → inspection → released/rejected) in"))
+
+  (class :soft-drink-bottling-ops/IngredientLot
+    (:extends [:kotoba/Resource])
+    (:implements [:soft-drink-bottling-ops/DomainGovernedArtifact])
+    (:primary-key :soft-drink-bottling-ops/lotId)
+    (:required [:soft-drink-bottling-ops/lotId :soft-drink-bottling-ops/ingredientType :soft-drink-bottling-ops/supplierName :soft-drink-bottling-ops/quantityKg :soft-drink-bottling-ops/receivedAt :soft-drink-bottling-ops/expiryDate :soft-drink-bottling-ops/isCertified :soft-drink-bottling-ops/batchId])
+    (:invariant "For any two phases in the same batch, if phaseOrder(A) < phaseOrder(B), then phase A must have isCompleted=true before phase B may begin.")
+    (:meaning "Guarantees that ProcessPhase records within a ProductionBatch maintain a consistent sequential ordering and that no phase is marked complete"))
+
+  (class :soft-drink-bottling-ops/ProcessPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:soft-drink-bottling-ops/DomainGovernedArtifact])
+    (:primary-key :soft-drink-bottling-ops/phaseId)
+    (:required [:soft-drink-bottling-ops/phaseId :soft-drink-bottling-ops/phaseName :soft-drink-bottling-ops/phaseOrder :soft-drink-bottling-ops/startedAt :soft-drink-bottling-ops/endedAt :soft-drink-bottling-ops/isCompleted :soft-drink-bottling-ops/operatorId :soft-drink-bottling-ops/batchId])
+    (:invariant "A batch may only be released when every linked QualityInspection has passed=true and every linked ComplianceCheck has isResolved=true.")
+    (:meaning "Ensures that a ProductionBatch cannot be released unless all associated QualityInspection records have passed and all ComplianceChecks are r"))
+
+  (class :soft-drink-bottling-ops/QualityInspection
+    (:extends [:kotoba/Resource])
+    (:implements [:soft-drink-bottling-ops/DomainGovernedArtifact])
+    (:primary-key :soft-drink-bottling-ops/inspectionId)
+    (:required [:soft-drink-bottling-ops/inspectionId :soft-drink-bottling-ops/brixReading :soft-drink-bottling-ops/co2Volumes :soft-drink-bottling-ops/microbialLoad :soft-drink-bottling-ops/mineralContent :soft-drink-bottling-ops/fillVolumeMl :soft-drink-bottling-ops/inspectedAt :soft-drink-bottling-ops/batchId])
+    (:invariant "Once an AuditLedgerEntry has isImmutable=true, its payloadHash and occurredAt fields must never change.")
+    (:meaning "Protects the append-only nature of the audit ledger, ensuring entries are sealed and cannot be modified after recording."))
+
+  (class :soft-drink-bottling-ops/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:soft-drink-bottling-ops/DomainGovernedArtifact])
+    (:primary-key :soft-drink-bottling-ops/entryId)
+    (:required [:soft-drink-bottling-ops/entryId :soft-drink-bottling-ops/eventType :soft-drink-bottling-ops/actorId :soft-drink-bottling-ops/occurredAt :soft-drink-bottling-ops/payloadHash :soft-drink-bottling-ops/isImmutable :soft-drink-bottling-ops/phaseId])
+    (:invariant "An IngredientLot linked to a ProductionBatch in in-progress or later status must have isCertified=true.")
+    (:meaning "Prevents use of uncertified ingredient lots in production, enforcing food-safety requirements at intake."))
+
+  (class :soft-drink-bottling-ops/ComplianceCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:soft-drink-bottling-ops/DomainGovernedArtifact])
+    (:primary-key :soft-drink-bottling-ops/checkId)
+    (:required [:soft-drink-bottling-ops/checkId :soft-drink-bottling-ops/checkType :soft-drink-bottling-ops/regulationRef :soft-drink-bottling-ops/result :soft-drink-bottling-ops/checkedAt :soft-drink-bottling-ops/isResolved :soft-drink-bottling-ops/batchId])
+    (:invariant "ProcessPhase.operatorId for phases named mixing, carbonation, or filling must reference a licensed human operator; no autonomous advisor may")
+    (:meaning "Enforces that equipment operation (mixing, carbonation, filling) and food-safety certification decisions remain exclusive to licensed human"))
+
+  (relation :soft-drink-bottling-ops/batchContainsPhase
+    (:from :soft-drink-bottling-ops/ProductionBatch)
+    (:to :soft-drink-bottling-ops/ProcessPhase)
+    (:foreign-key :soft-drink-bottling-ops/batchId))
+
+  (relation :soft-drink-bottling-ops/batchHasInspection
+    (:from :soft-drink-bottling-ops/ProductionBatch)
+    (:to :soft-drink-bottling-ops/QualityInspection)
+    (:foreign-key :soft-drink-bottling-ops/batchId))
+
+  (relation :soft-drink-bottling-ops/batchUsesIngredient
+    (:from :soft-drink-bottling-ops/ProductionBatch)
+    (:to :soft-drink-bottling-ops/IngredientLot)
+    (:foreign-key :soft-drink-bottling-ops/batchId))
+
+  (relation :soft-drink-bottling-ops/batchSubjectToCheck
+    (:from :soft-drink-bottling-ops/ProductionBatch)
+    (:to :soft-drink-bottling-ops/ComplianceCheck)
+    (:foreign-key :soft-drink-bottling-ops/batchId))
+
+  (relation :soft-drink-bottling-ops/phaseRecordedInLedger
+    (:from :soft-drink-bottling-ops/ProcessPhase)
+    (:to :soft-drink-bottling-ops/AuditLedgerEntry)
+    (:foreign-key :soft-drink-bottling-ops/phaseId))
+
+  (action :soft-drink-bottling-ops/log-ingredient-intake
+    (:target :soft-drink-bottling-ops/IngredientLot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the receipt of a new ingredient lot at the plant, capturing supplier, quantity, certification status, and expiry."))
+
+  (action :soft-drink-bottling-ops/advance-process-phase
+    (:target :soft-drink-bottling-ops/ProcessPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a process phase as completed and transition the batch to the next phase in the manufacturing workflow."))
+
+  (action :soft-drink-bottling-ops/record-quality-inspection
+    (:target :soft-drink-bottling-ops/QualityInspection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log inspection measurements (Brix, CO2 volumes, microbial load, mineral content, fill volume) and record pass/fail outcome."))
+
+  (action :soft-drink-bottling-ops/append-audit-entry
+    (:target :soft-drink-bottling-ops/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Write a new immutable, hash-verified entry to the append-only audit ledger for traceability."))
+
+  (action :soft-drink-bottling-ops/run-compliance-check
+    (:target :soft-drink-bottling-ops/ComplianceCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a regulatory or internal compliance verification against a production batch or ingredient lot."))
+
+  (action :soft-drink-bottling-ops/release-production-batch
+    (:target :soft-drink-bottling-ops/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a production batch as released for distribution after all phases, inspections, and compliance checks have passed."))
+
+)
