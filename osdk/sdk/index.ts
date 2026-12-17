@@ -1,23 +1,16 @@
-export {
-  advanceProcessPhase,
-  appendAuditEntry,
-  logIngredientIntake,
-  recordQualityInspection,
-  releaseProductionBatch,
-  runComplianceCheck,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  ComplianceCheck,
-  IngredientLot,
-  ProcessPhase,
-  ProductionBatch,
-  QualityInspection,
+  RepositoryAnchor,
+  Isic1104ConceptNode,
+  Isic1104CrosswalkEdge,
+  Isic1104Receipt,
+  Isic1104SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
