@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1104ConceptNode } from './Isic1104ConceptNode.js';
+import type { Isic1104Receipt } from './Isic1104Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,46 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace QualityInspection {
+export namespace Isic1104SchemeEntry {
   export type PropertyKeys =
-    | 'batchId'
-    | 'brixReading'
-    | 'co2Volumes'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'fillVolumeMl'
     | 'governanceStatus'
-    | 'inspectedAt'
-    | 'inspectionId'
-    | 'microbialLoad'
-    | 'mineralContent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic1104ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic1104Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BrixReading'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly brixReading: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Co2Volumes'
+     *   display name: 'CodebookDigest'
      */
-    readonly co2Volumes: $PropType['double'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,39 +82,39 @@ export namespace QualityInspection {
     /**
      *   property status: active
      *
-     *   display name: 'FillVolumeMl'
-     */
-    readonly fillVolumeMl: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly inspectionId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MicrobialLoad'
+     *   display name: 'RevisionLabel'
      */
-    readonly microbialLoad: $PropType['double'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MineralContent'
+     *   display name: 'SchemeCode'
      */
-    readonly mineralContent: $PropType['double'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -124,35 +130,35 @@ export namespace QualityInspection {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<QualityInspection, QualityInspection.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1104SchemeEntry, Isic1104SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityInspection.Props = keyof QualityInspection.Props,
-  > = $Osdk.Instance<QualityInspection, OPTIONS, K>;
+    K extends keyof Isic1104SchemeEntry.Props = keyof Isic1104SchemeEntry.Props,
+  > = $Osdk.Instance<Isic1104SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityInspection.Props = keyof QualityInspection.Props,
+    K extends keyof Isic1104SchemeEntry.Props = keyof Isic1104SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface QualityInspection extends $ObjectTypeDefinition {
+export interface Isic1104SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'QualityInspection';
-  primaryKeyApiName: 'inspectionId';
+  apiName: 'Isic1104SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: QualityInspection.ObjectSet;
-    props: QualityInspection.Props;
-    linksType: QualityInspection.Links;
-    strictProps: QualityInspection.StrictProps;
-    requiredProps: 'inspectionId';
-    apiName: 'QualityInspection';
-    description: 'A recorded quality inspection event on a production batch, covering Brix, CO2 volumes, microbial load, mineral content, and fill-volume measurements.';
-    displayName: 'Quality Inspection';
+    objectSet: Isic1104SchemeEntry.ObjectSet;
+    props: Isic1104SchemeEntry.Props;
+    linksType: Isic1104SchemeEntry.Links;
+    strictProps: Isic1104SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic1104SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-1104).';
+    displayName: 'ISIC-1104 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,36 +166,39 @@ export interface QualityInspection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic1104ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic1104Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'inspectionId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalParentScheme'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BrixReading'
+       *   display name: 'CanonicalTargetId'
        */
-      brixReading: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Co2Volumes'
+       *   display name: 'CodebookDigest'
        */
-      co2Volumes: $PropertyDef<'double', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,39 +220,39 @@ export interface QualityInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FillVolumeMl'
-       */
-      fillVolumeMl: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      inspectionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MicrobialLoad'
+       *   display name: 'RevisionLabel'
        */
-      microbialLoad: $PropertyDef<'double', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MineralContent'
+       *   display name: 'SchemeCode'
        */
-      mineralContent: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +266,21 @@ export interface QualityInspection extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.QualityInspection';
+    rid: 'ri.Isic1104SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'inspectionId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const QualityInspection = {
+export const Isic1104SchemeEntry = {
   type: 'object',
-  apiName: 'QualityInspection',
+  apiName: 'Isic1104SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'inspectionId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.QualityInspection',
+    rid: 'ri.Isic1104SchemeEntry',
   },
-} satisfies QualityInspection & { internalDoNotUseMetadata: { rid: string } } as QualityInspection;
+} satisfies Isic1104SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic1104SchemeEntry;

@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1104SchemeEntry } from './Isic1104SchemeEntry.js';
+import type { Isic1104CrosswalkEdge } from './Isic1104CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,51 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceCheck {
+export namespace Isic1104ConceptNode {
   export type PropertyKeys =
-    | 'batchId'
-    | 'checkedAt'
-    | 'checkId'
-    | 'checkType'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'regulationRef'
-    | 'result'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly crosswalkEdges: Isic1104CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1104SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckId'
+     *   display name: 'ClassificationCode'
      */
-    readonly checkId: $PropType['string'];
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly checkType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +91,33 @@ export namespace ComplianceCheck {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegulationRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regulationRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Result'
+     *   display name: 'ParentConceptCode'
      */
-    readonly result: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace ComplianceCheck {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceCheck, ComplianceCheck.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1104ConceptNode, Isic1104ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceCheck.Props = keyof ComplianceCheck.Props,
-  > = $Osdk.Instance<ComplianceCheck, OPTIONS, K>;
+    K extends keyof Isic1104ConceptNode.Props = keyof Isic1104ConceptNode.Props,
+  > = $Osdk.Instance<Isic1104ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceCheck.Props = keyof ComplianceCheck.Props,
+    K extends keyof Isic1104ConceptNode.Props = keyof Isic1104ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceCheck extends $ObjectTypeDefinition {
+export interface Isic1104ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceCheck';
-  primaryKeyApiName: 'checkId';
+  apiName: 'Isic1104ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceCheck.ObjectSet;
-    props: ComplianceCheck.Props;
-    linksType: ComplianceCheck.Links;
-    strictProps: ComplianceCheck.StrictProps;
-    requiredProps: 'checkId';
-    apiName: 'ComplianceCheck';
-    description: 'A regulatory or internal compliance verification performed on a production batch or ingredient lot against food-safety and labeling requirements.';
-    displayName: 'Compliance Check';
+    objectSet: Isic1104ConceptNode.ObjectSet;
+    props: Isic1104ConceptNode.Props;
+    linksType: Isic1104ConceptNode.Links;
+    strictProps: Isic1104ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic1104ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-1104 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,42 +169,43 @@ export interface ComplianceCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic1104CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1104SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'checkId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalLabel'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      checkedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckId'
+       *   display name: 'ClassificationCode'
        */
-      checkId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckType'
+       *   display name: 'ConceptNodeId'
        */
-      checkType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +233,33 @@ export interface ComplianceCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'HierarchyDepth'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegulationRef'
+       *   display name: 'OntologyVerificationState'
        */
-      regulationRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Result'
+       *   display name: 'ParentConceptCode'
        */
-      result: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface ComplianceCheck extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceCheck';
+    rid: 'ri.Isic1104ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'checkId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceCheck = {
+export const Isic1104ConceptNode = {
   type: 'object',
-  apiName: 'ComplianceCheck',
+  apiName: 'Isic1104ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'checkId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceCheck',
+    rid: 'ri.Isic1104ConceptNode',
   },
-} satisfies ComplianceCheck & { internalDoNotUseMetadata: { rid: string } } as ComplianceCheck;
+} satisfies Isic1104ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic1104ConceptNode;

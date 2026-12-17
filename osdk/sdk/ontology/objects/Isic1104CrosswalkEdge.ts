@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic1104ConceptNode } from './Isic1104ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,35 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcessPhase {
+export namespace Isic1104CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'endedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'operatorId'
-    | 'phaseId'
-    | 'phaseName'
-    | 'phaseOrder'
-    | 'startedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly parentBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1104ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +58,15 @@ export namespace ProcessPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EndedAt'
+     *   display name: 'EgressPermitted'
      */
-    readonly endedAt: $PropType['timestamp'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +82,33 @@ export namespace ProcessPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'MappingRelation'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseOrder'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly phaseOrder: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StartedAt'
-     */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +124,35 @@ export namespace ProcessPhase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcessPhase, ProcessPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1104CrosswalkEdge, Isic1104CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessPhase.Props = keyof ProcessPhase.Props,
-  > = $Osdk.Instance<ProcessPhase, OPTIONS, K>;
+    K extends keyof Isic1104CrosswalkEdge.Props = keyof Isic1104CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1104CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessPhase.Props = keyof ProcessPhase.Props,
+    K extends keyof Isic1104CrosswalkEdge.Props = keyof Isic1104CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcessPhase extends $ObjectTypeDefinition {
+export interface Isic1104CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcessPhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'Isic1104CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcessPhase.ObjectSet;
-    props: ProcessPhase.Props;
-    linksType: ProcessPhase.Links;
-    strictProps: ProcessPhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'ProcessPhase';
-    description: 'A discrete manufacturing phase within a production batch, such as water/ingredient intake, mixing, carbonation, filling, or labeling.';
-    displayName: 'Process Phase';
+    objectSet: Isic1104CrosswalkEdge.ObjectSet;
+    props: Isic1104CrosswalkEdge.Props;
+    linksType: Isic1104CrosswalkEdge.Links;
+    strictProps: Isic1104CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1104CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1104 concepts to external registries.';
+    displayName: 'ISIC-1104 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,25 +160,30 @@ export interface ProcessPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      parentBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic1104ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +193,15 @@ export interface ProcessPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndedAt'
+       *   display name: 'EgressPermitted'
        */
-      endedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +217,33 @@ export interface ProcessPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'MappingRelation'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'TargetConceptCode'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseOrder'
+       *   display name: 'TargetSchemeCode'
        */
-      phaseOrder: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StartedAt'
-       */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +257,21 @@ export interface ProcessPhase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcessPhase';
+    rid: 'ri.Isic1104CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcessPhase = {
+export const Isic1104CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProcessPhase',
+  apiName: 'Isic1104CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcessPhase',
+    rid: 'ri.Isic1104CrosswalkEdge',
   },
-} satisfies ProcessPhase & { internalDoNotUseMetadata: { rid: string } } as ProcessPhase;
+} satisfies Isic1104CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1104CrosswalkEdge;

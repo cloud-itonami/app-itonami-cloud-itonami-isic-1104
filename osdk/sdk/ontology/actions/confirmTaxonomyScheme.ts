@@ -8,13 +8,25 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logIngredientIntake {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -35,50 +47,38 @@ export namespace logIngredientIntake {
       nullable: false;
       type: 'string';
     };
-    expiryDate: {
-      displayName: 'ExpiryDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ingredientType: {
-      displayName: 'IngredientType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isCertified: {
-      displayName: 'IsCertified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lotId: {
-      displayName: 'LotId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    quantityKg: {
-      displayName: 'QuantityKg';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    receivedAt: {
-      displayName: 'ReceivedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    supplierName: {
-      displayName: 'SupplierName';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,10 +98,14 @@ export namespace logIngredientIntake {
   };
 
   /**
-   * Record the receipt of a new ingredient lot at the plant, capturing supplier, quantity, certification status, and expiry.
+   * Confirm ISIC-1104 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly batchId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,21 +113,17 @@ export namespace logIngredientIntake {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiryDate?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ingredientType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isCertified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lotId: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quantityKg: ActionParam.PrimitiveType<'double'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly receivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly supplierName: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace logIngredientIntake {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record the receipt of a new ingredient lot at the plant, capturing supplier, quantity, certification status, and expiry.
+     * Confirm ISIC-1104 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logIngredientIntake.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logIngredientIntake.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Record the receipt of a new ingredient lot at the plant, capturing supplier, quantity, certification status, and expiry.
+ * Confirm ISIC-1104 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [batchId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [expiryDate]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} ingredientType
- * @param {ActionParam.PrimitiveType<"boolean">} [isCertified]
- * @param {ActionParam.PrimitiveType<"string">} lotId
- * @param {ActionParam.PrimitiveType<"double">} quantityKg
- * @param {ActionParam.PrimitiveType<"timestamp">} [receivedAt]
- * @param {ActionParam.PrimitiveType<"string">} supplierName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logIngredientIntake extends ActionDefinition<logIngredientIntake.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logIngredientIntake';
-    description: 'Record the receipt of a new ingredient lot at the plant, capturing supplier, quantity, certification status, and expiry.';
-    displayName: 'Log Ingredient Intake';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-1104 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      IngredientLot: {
+      Isic1104SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: logIngredientIntake.ParamsDefinition;
-    rid: 'ri.action.log-ingredient-intake';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-ingredient-intake';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: logIngredientIntake.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'logIngredientIntake';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'log-ingredient-intake';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logIngredientIntake: logIngredientIntake = {
-  apiName: 'logIngredientIntake',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'log-ingredient-intake',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
